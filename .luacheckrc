@@ -134,5 +134,6 @@ globals = {
     "PixelUtil",
     "UnitPowerPercent",
     "UnitHealthPercent",
+    "EditModeManagerFrame",
     "CreateColor",
 }

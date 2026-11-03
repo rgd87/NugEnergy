@@ -210,6 +210,13 @@ function NugEnergy.PLAYER_LOGIN(self,event)
 
     NugEnergy:Initialize()
 
+    hooksecurefunc(EditModeManagerFrame, "EnterEditMode", function(self)
+        NugEnergy:EDIT_MODE_ENTER()
+    end)
+    hooksecurefunc(EditModeManagerFrame, "ExitEditMode", function(self)
+        NugEnergy:EDIT_MODE_EXIT()
+    end)
+
     SLASH_NUGENERGY1= "/nugenergy"
     SLASH_NUGENERGY2= "/nen"
     SlashCmdList["NUGENERGY"] = self.SlashCmd
@@ -817,42 +824,12 @@ function NugEnergy.Create(self)
     end)
 end
 
-
 local ParseOpts = function(str)
     local fields = {}
     for opt,args in string.gmatch(str,"(%w*)%s*=%s*([%w%,%-%_%.%:%\\%']+)") do
         fields[opt:lower()] = tonumber(args) or args
     end
     return fields
-end
-
-local function InterfaceOptions_AddCategory(frame, addOn, position)
-	-- cancel is no longer a default option. May add menu extension for this.
-	frame.OnCommit = frame.okay;
-	frame.OnDefault = frame.default;
-	frame.OnRefresh = frame.refresh;
-
-	if frame.parent then
-		local category = Settings.GetCategory(frame.parent);
-		local subcategory, layout = Settings.RegisterCanvasLayoutSubcategory(category, frame, frame.name, frame.name);
-		subcategory.ID = frame.name;
-		return subcategory, category;
-	else
-		local category, layout = Settings.RegisterCanvasLayoutCategory(frame, frame.name, frame.name);
-		category.ID = frame.name;
-		Settings.RegisterAddOnCategory(category);
-		return category;
-	end
-end
-
--- Deprecated. Use Settings.OpenToCategory().
-local function InterfaceOptionsFrame_OpenToCategory(categoryIDOrFrame)
-	if type(categoryIDOrFrame) == "table" then
-		local categoryID = categoryIDOrFrame.name;
-		return Settings.OpenToCategory(categoryID);
-	else
-		return Settings.OpenToCategory(categoryIDOrFrame);
-	end
 end
 
 NugEnergy.Commands = {
@@ -1520,6 +1497,20 @@ end
 local configs = {}
 local currentConfigName
 local currentTriggerState = {}
+
+function NugEnergy:EDIT_MODE_ENTER(event)
+    if not currentConfigName then return end
+    NugEnergy:EnableMouse(true)
+    ForcedToShow = true
+    NugEnergy:UPDATE_STEALTH()
+end
+function NugEnergy:EDIT_MODE_EXIT(event)
+    if not currentConfigName then return end
+    NugEnergy:EnableMouse(false)
+    ForcedToShow = nil
+    NugEnergy:UPDATE_STEALTH()
+end
+
 
 function NugEnergy:SPELLS_CHANGED()
     self:UpdateConfig()
