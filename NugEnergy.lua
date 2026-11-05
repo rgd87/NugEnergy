@@ -176,7 +176,7 @@ if isForever then
         DEMONHUNTER = { "Disabled", "Disabled" },
         DEATHKNIGHT = { "RunicPower", "RunicPower", "RunicPower" },
         MAGE = { "Disabled", "Disabled", "Disabled" },
-        WARRIOR = { "RageWarrior", "RageWarrior", "RageWarrior" },
+        WARRIOR = { "RageWarriorExecute", "RageWarriorExecute", "RageWarriorExecute" },
         SHAMAN = { "Disabled", "Disabled", "Disabled" },
         HUNTER = { "Disabled", "Disabled", "Disabled" },
         PRIEST = { "Disabled", "Disabled", "Disabled" },
